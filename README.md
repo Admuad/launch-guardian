@@ -39,7 +39,7 @@ A solo builder or small team in the first hours after launch, when nobody can wa
 - `web/index.html`: web console with live Sepolia vault state, plain-English job intake, decision-trace simulation, and the integration path.
 - `agent/src/cli.ts`: CLI for `status`, plain-English `parse`, and `watch --loop`.
 - `DOCS.md`: product documentation, interfaces, safety model, and proof points.
-- `demo/launch-guardian-demo.mp4`: 60-second demo video.
+- `demo/launch-guardian-demo.mp4`: 72-second demo video.
 
 ## Prerequisites
 

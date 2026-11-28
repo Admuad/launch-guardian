@@ -74,11 +74,11 @@ pre{background:#0f0f10;border:1px solid var(--line);border-radius:14px;padding:1
 <div class="card"><h3>3. Sleep</h3><p>Shadow mode first, then auto-pause with cooldown, pause budget, kill switch, and a trace for every decision.</p></div>
 </div>
 <pre>forge test
-cd agent && npm install && npm test
-npm run proof:local
-npm run cli -- status
-MODE=SHADOW npm run monitor
-npm run ui</pre>
+npm --prefix agent install && npm --prefix agent test
+npm --prefix agent run proof:local
+npm --prefix agent run cli -- status
+MODE=SHADOW npm --prefix agent run monitor
+npm --prefix agent run ui</pre>
 </section>
 </div>
 <script>

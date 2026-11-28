@@ -6,10 +6,10 @@
 forge test
 npm --prefix agent install
 npm --prefix agent test
-npm run proof:local
+npm --prefix agent run proof:local
 npm --prefix agent run cli -- status
 npm --prefix agent run ui
-MODE=SHADOW npm run monitor
+MODE=SHADOW npm --prefix agent run monitor
 ```
 
 Expected results:

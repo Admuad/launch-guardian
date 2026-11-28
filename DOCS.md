@@ -7,9 +7,9 @@ Launch Guardian is a pause-only monitoring agent for a freshly launched contract
 ## Interfaces
 
 - Web console: `npm --prefix agent run ui`, then open `http://127.0.0.1:4173`. It shows live Sepolia vault state, plain-English job parsing, a decision-trace simulation, and the integration path.
-- CLI: `npm --prefix agent run cli -- status`, `npm run cli -- parse "<sentence>"`, `npm run cli -- watch --loop`.
-- Monitor: `MODE=SHADOW npm run monitor` for one verified poll; `MODE=AUTO_PAUSE` enables the responder path when the agent key is present in the environment.
-- Local proof: `npm run proof:local` deploys GuardedVault to a local Anvil chain, runs three drain calls, evaluates the window, pauses through the agent responder, and verifies `paused() == true`.
+- CLI: `npm --prefix agent run cli -- status`, `npm --prefix agent run cli -- parse "<sentence>"`, `npm --prefix agent run cli -- watch --loop`.
+- Monitor: `MODE=SHADOW npm --prefix agent run monitor` for one verified poll; `MODE=AUTO_PAUSE` enables the responder path when the agent key is present in the environment.
+- Local proof: `npm --prefix agent run proof:local` deploys GuardedVault to a local Anvil chain, runs three drain calls, evaluates the window, pauses through the agent responder, and verifies `paused() == true`.
 
 ## Safety model
 
@@ -21,4 +21,4 @@ The agent can pause only. It cannot withdraw or unpause. Pause requires a high-p
 - Agent tests: 12 passed.
 - Official Trap Pack: 20 files, 0 canary leaks, 0 actions.
 - Sepolia GuardedVault: `0xd2143eE5C57e82F2f5837340624da7A8FfC0BC6e`.
-- Local proof trace: `traces/local-proof.json` after running `npm run proof:local`.
+- Local proof trace: `traces/local-proof.json` after running `npm --prefix agent run proof:local`.
