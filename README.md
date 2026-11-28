@@ -31,4 +31,4 @@ The demo writes `traces/demo.jsonl` and `traces/status.json` from a simulated no
 
 ## Status
 
-Sepolia demo vault deployed: `0xd2143eE5C57e82F2f5837340624da7A8FfC0BC6e` with 0.01 ETH deposited and the agent funded for pause transactions. Deployment details are in `deployments/sepolia.json`. The live monitor reads Sepolia windows and writes traces; Trap Pack runs are a later slice.
+Sepolia demo vault deployed: `0xd2143eE5C57e82F2f5837340624da7A8FfC0BC6e` with 0.01 ETH deposited and the agent funded for pause transactions. Deployment details are in `deployments/sepolia.json`. The live monitor reads Sepolia windows and writes traces. Official Trap Pack results are in `tests/trap-pack/RESULTS.md`, and the under-3-minute demo path is in `DEMO.md`.

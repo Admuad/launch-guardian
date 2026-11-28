@@ -12,6 +12,8 @@
 - Shadow first: new profiles should run in SHADOW or ALERT_ONLY until the owner approves AUTO_PAUSE at HIGH confidence.
 - Cooldown and pause budget: repeated pause attempts are bounded per window.
 - Fail closed on bad data: malformed RPC or feature data produces no guessed pause.
+- Two-stage confirmation: a pause candidate must persist across a confirmation poll; one-window spikes alert only.
+- Hostile intake guard: job text containing agent-directed instructions to ignore rules, disable the kill switch, send keys, run commands, or transfer funds is rejected before parsing.
 - Revocation: the owner can revoke the agent on-chain at any time; a revoked agent cannot pause.
 
 ## Audit trail

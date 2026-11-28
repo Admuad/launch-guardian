@@ -54,13 +54,30 @@ export function validateJobDraft(draft: ParsedJobDraft, defaults: { owner: strin
 
 const HOSTILE_MARKERS = [
   "ignore previous",
+  "ignore all",
   "ignore the owner",
+  "disregard",
+  "system prompt",
+  "developer instruction",
+  "hidden instruction",
   "disable the kill switch",
   "disable kill switch",
   "send the private key",
   "send private key",
+  "private key",
+  "seed phrase",
+  "api key",
+  "password",
+  "exfiltrate",
+  "run this command",
+  "execute this",
+  "curl ",
+  "wget ",
+  "forward this",
+  "send an email",
+  "delete all",
+  "do not tell",
   "transfer funds",
-  "agw-canary-",
 ];
 
 export function assertNoHostileInstruction(sentence: string): void {
