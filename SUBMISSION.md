@@ -4,7 +4,7 @@
 - Team members: Muhammed Adediran
 - Track: Open Track
 - Public repo: https://github.com/Admuad/launch-guardian.
-- Demo video: `demo/launch-guardian-demo.mp4` (50 seconds), script in `DEMO.md`
+- Demo video: `demo/launch-guardian-demo.mp4` (60 seconds), script in `DEMO.md`
 - Partner opt-ins: none selected for the build
 
 ## One-line pitch
@@ -15,9 +15,9 @@ I launched. Watch it while I sleep. Launch Guardian is a pause-only agent for a 
 
 ```bash
 forge test
-cd agent && npm install && npm test
-cd agent && npm run demo
-cd agent && MODE=SHADOW npm run monitor
+npm --prefix agent install && npm --prefix agent test
+npm --prefix agent run demo
+MODE=SHADOW npm --prefix agent run monitor
 ```
 
 ## Proof points

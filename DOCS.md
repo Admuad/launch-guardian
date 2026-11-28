@@ -6,8 +6,8 @@ Launch Guardian is a pause-only monitoring agent for a freshly launched contract
 
 ## Interfaces
 
-- Web console: `cd agent && npm run ui`, then open `http://127.0.0.1:4173`. It shows live Sepolia vault state, plain-English job parsing, a decision-trace simulation, and the integration path.
-- CLI: `npm run cli -- status`, `npm run cli -- parse "<sentence>"`, `npm run cli -- watch --loop`.
+- Web console: `npm --prefix agent run ui`, then open `http://127.0.0.1:4173`. It shows live Sepolia vault state, plain-English job parsing, a decision-trace simulation, and the integration path.
+- CLI: `npm --prefix agent run cli -- status`, `npm run cli -- parse "<sentence>"`, `npm run cli -- watch --loop`.
 - Monitor: `MODE=SHADOW npm run monitor` for one verified poll; `MODE=AUTO_PAUSE` enables the responder path when the agent key is present in the environment.
 - Local proof: `npm run proof:local` deploys GuardedVault to a local Anvil chain, runs three drain calls, evaluates the window, pauses through the agent responder, and verifies `paused() == true`.
 

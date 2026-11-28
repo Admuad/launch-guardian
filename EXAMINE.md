@@ -4,12 +4,11 @@
 
 ```bash
 forge test
-cd agent
-npm install
-npm test
+npm --prefix agent install
+npm --prefix agent test
 npm run proof:local
-npm run cli -- status
-npm run ui
+npm --prefix agent run cli -- status
+npm --prefix agent run ui
 MODE=SHADOW npm run monitor
 ```
 
