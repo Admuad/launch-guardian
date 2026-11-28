@@ -1,0 +1,86 @@
+{
+  "chain": "anvil-local",
+  "vault": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+  "owner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "agent": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "attacker": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "deployHash": "0xf8f93c2ab7862e78ca20fc7b377938783520c512a5695673640c22a6d7d695b2",
+  "drainHashes": [
+    "0xd6b61100a2cc7bdc3e72aea0be3ba2eaaa0e7ed49c8fd6edf57a37e4b506964b",
+    "0x3e80e584c38c5f17b10b777a1e2954aad94a3e048ae1b29641231a44ced87c05",
+    "0x0bcbd74c7bdf6b814b2fab5f5b743f54b0e0e494e8c78760c8a51544e97fbf07"
+  ],
+  "pauseTxHash": "0xb0614d3bb83865d5d4b85a15c44568fe80f49985d5cf87cf18bc6ad095118a54",
+  "verification": "paused() == true",
+  "paused": true,
+  "decision": "PAUSE",
+  "trace": {
+    "timestamp": "2026-11-28T13:52:36.746Z",
+    "jobContract": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "blockRange": [
+      1,
+      5
+    ],
+    "profileVersion": "demo-profile-v1",
+    "decision": {
+      "action": "PAUSE",
+      "confidence": 0.95,
+      "reasons": [
+        "outflow-velocity: outflowRatio 0.6 exceeds 0.1",
+        "invariant-break: vault balance drop ratio 0.6000 exceeds profile limit 0.1",
+        "repeated-drain: 3 successful drain calls by one cluster in the window"
+      ],
+      "signals": [
+        {
+          "detectorId": "outflow-velocity",
+          "stage": "EXPLOITATION",
+          "severity": "HIGH",
+          "score": 0.6,
+          "threshold": 0.1,
+          "evidence": [
+            "outflowRatio 0.6 exceeds 0.1"
+          ],
+          "highPrecision": false,
+          "latencyMs": 0.013841000000184067
+        },
+        {
+          "detectorId": "invariant-break",
+          "stage": "EXPLOITATION",
+          "severity": "CRITICAL",
+          "score": 0.6,
+          "threshold": 0.1,
+          "evidence": [
+            "vault balance drop ratio 0.6000 exceeds profile limit 0.1"
+          ],
+          "highPrecision": true,
+          "latencyMs": 0
+        },
+        {
+          "detectorId": "repeated-drain",
+          "stage": "EXPLOITATION",
+          "severity": "CRITICAL",
+          "score": 3,
+          "threshold": 3,
+          "evidence": [
+            "3 successful drain calls by one cluster in the window"
+          ],
+          "highPrecision": true,
+          "latencyMs": 0
+        }
+      ],
+      "policyChecks": [
+        "pause candidate present",
+        "kill switch inactive",
+        "mode AUTO_PAUSE",
+        "profile HIGH confidence and owner approved",
+        "cooldown inactive",
+        "pause budget available",
+        "independent evidence present"
+      ]
+    },
+    "action": "PAUSE",
+    "txHash": null,
+    "verification": "pending responder verification",
+    "latencyMs": 1.032228000000032
+  }
+}

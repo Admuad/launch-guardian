@@ -4,7 +4,10 @@
   "scripts": {
     "demo": "node src/demo.ts",
     "test": "node --test test/agent.test.ts",
-    "monitor": "node src/monitor.ts"
+    "monitor": "node src/monitor.ts",
+    "cli": "node src/cli.ts",
+    "proof:local": "node src/localProof.ts",
+    "ui": "node ../web/serve.mjs"
   },
   "type": "module",
   "version": "0.1.0",

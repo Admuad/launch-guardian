@@ -16,7 +16,9 @@ Launch Guardian is an autonomous guard for a freshly launched contract. The owne
 ```bash
 forge test
 cd agent && npm install && npm test
-cd agent && npm run demo
+cd agent && npm run proof:local
+npm run cli -- status
+npm run ui
 cd agent && MODE=SHADOW npm run monitor
 ```
 

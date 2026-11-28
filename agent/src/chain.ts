@@ -138,7 +138,8 @@ export async function readWindowFeatures(
   admins: AdminSurface = { owner: "", agentAddress: "" },
 ): Promise<WindowFeatures> {
   const client = publicClient(rpcUrl);
-  const latest = await client.getBlockNumber();
+  const head = await client.getBlockNumber();
+  const latest = head > 2n ? head - 2n : head;
   const start = latest > BigInt(windowBlocks) ? latest - BigInt(windowBlocks) : 0n;
   return readWindowFeaturesRange(rpcUrl, vault, start, latest, admins);
 }
@@ -151,13 +152,20 @@ export async function readHistorySamples(
   admins: AdminSurface = { owner: "", agentAddress: "" },
 ): Promise<HistorySample[]> {
   const client = publicClient(rpcUrl);
-  const latest = await client.getBlockNumber();
+  const head = await client.getBlockNumber();
+  const latest = head > 2n ? head - 2n : head;
   const samples: HistorySample[] = [];
+  const stepBlocks = Math.max(1, Math.floor(windowBlocks / 10));
   for (let i = 1; i <= sampleCount; i += 1) {
-    const end = latest - BigInt(windowBlocks * i);
+    const end = latest - BigInt(stepBlocks * i);
     const start = end - BigInt(windowBlocks);
     if (start < 0n) break;
-    const features = await readWindowFeaturesRange(rpcUrl, vault, start, end, admins, { includeFailedTx: false });
+    let features;
+    try {
+      features = await readWindowFeaturesRange(rpcUrl, vault, start, end, admins, { includeFailedTx: false });
+    } catch {
+      break;
+    }
     const balanceDropRatio =
       features.vaultBalanceStart === 0
         ? 0

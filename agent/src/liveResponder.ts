@@ -1,6 +1,6 @@
 import { createWalletClient, http, type Address, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { sepolia } from "viem/chains";
+import { sepolia, type Chain } from "viem/chains";
 import { guardedVaultAbi, publicClient, readPaused } from "./chain.ts";
 import type { PauseResponder } from "./responder.ts";
 import type { WatchJob } from "./types.ts";
@@ -16,7 +16,7 @@ export class ViemResponder implements PauseResponder {
 
   async sendPause(job: WatchJob): Promise<string> {
     const account = privateKeyToAccount(this.privateKey);
-    const wallet = createWalletClient({ account, chain: sepolia, transport: http(this.rpcUrl) });
+    const wallet = createWalletClient({ account, chain: this.chain, transport: http(this.rpcUrl) });
     const hash = await wallet.writeContract({
       address: job.contractAddress as Address,
       abi: guardedVaultAbi,

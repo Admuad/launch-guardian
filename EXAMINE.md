@@ -7,14 +7,16 @@ forge test
 cd agent
 npm install
 npm test
-npm run demo
+npm run proof:local
+npm run cli -- status
+npm run ui
 MODE=SHADOW npm run monitor
 ```
 
 Expected results:
 
 - Forge: 9 passed, 0 failed.
-- Agent: 11 passed, 0 failed.
+- Agent: 12 passed, 0 failed.
 - Demo: normal traffic returns `NONE`; persistent danger returns `PAUSE` and verifies `paused == true` in the simulated responder.
 - Live monitor in `SHADOW`: reads the Sepolia vault window and should return `NONE` on normal traffic. It does not send a transaction.
 

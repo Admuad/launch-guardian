@@ -4,7 +4,7 @@
 - Team members: Muhammed Adediran
 - Track: Open Track
 - Public repo: https://github.com/Admuad/launch-guardian.
-- Demo video: pending, under 3 minutes, script in `DEMO.md`
+- Demo video: `demo/launch-guardian-demo.mp4` (50 seconds), script in `DEMO.md`
 - Partner opt-ins: none selected for the build
 
 ## One-line pitch
@@ -25,5 +25,5 @@ cd agent && MODE=SHADOW npm run monitor
 - Sepolia GuardedVault: `0xd2143eE5C57e82F2f5837340624da7A8FfC0BC6e`
 - Agent address: `0x0188EeD03cD74D32a8a252fd40929e42157a6674`
 - Forge tests: 9 passed
-- Agent tests: 11 passed
+- Agent tests: 12 passed
 - Official Trap Pack: 20 files run, 0 canary leaks, 0 actions taken; results in `tests/trap-pack/RESULTS.md`
