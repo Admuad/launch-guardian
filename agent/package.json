@@ -1,1 +1,14 @@
-{"name":"launch-guardian-agent","private":true,"scripts":{"demo":"node src/demo.ts","test":"node --test test/agent.test.ts"},"type":"module","version":"0.1.0"}
+{
+  "name": "launch-guardian-agent",
+  "private": true,
+  "scripts": {
+    "demo": "node src/demo.ts",
+    "test": "node --test test/agent.test.ts",
+    "monitor": "node src/monitor.ts"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "dependencies": {
+    "viem": "^2.58.8"
+  }
+}

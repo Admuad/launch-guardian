@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildDemoProfile } from "../src/profile.ts";
+import { buildDemoProfile, generateProfileFromHistory } from "../src/profile.ts";
 import { evaluateWindow } from "../src/agent.ts";
+import { evaluateWithConfirmation } from "../src/confirmation.ts";
 import { SimulatedResponder, respond } from "../src/responder.ts";
 import { parseJobSentence } from "../src/intake.ts";
 import type { PolicyState, WatchJob, WindowFeatures } from "../src/types.ts";
@@ -110,4 +111,34 @@ test("plain-English intake rejects missing contract", async () => {
     }),
     /contract address/,
   );
+});
+
+test("profile generator derives thresholds from history", () => {
+  const samples = Array.from({ length: 30 }, (_, i) => ({
+    outflowRatio: 0.01 + (i % 3) * 0.005,
+    balanceDropRatio: 0.01,
+    drainCallsByCluster: i % 2,
+    functionsSeen: ["deposit", "withdraw"],
+  }));
+  const profile = generateProfileFromHistory(samples, { approvedByOwner: true });
+  assert.equal(profile.confidence, "HIGH");
+  assert.ok(profile.maxOutflowRatioPerWindow >= 0.04);
+  assert.deepEqual(profile.normalFunctions, ["deposit", "withdraw"]);
+});
+
+test("two-stage confirmation downgrades one-window spikes", () => {
+  const dangerous = features({ vaultBalanceEnd: 70, outflowRatio: 0.3, drainCallsByCluster: 4 });
+  const calm = features({ blockStart: 111, blockEnd: 120 });
+  const result = evaluateWithConfirmation(dangerous, calm, job, buildDemoProfile(), state);
+  assert.equal(result.decision.action, "ALERT");
+  assert.equal(result.traces.length, 2);
+  assert.ok(result.confirmation.includes("did not persist"));
+});
+
+test("two-stage confirmation keeps persistent danger as pause", () => {
+  const dangerous = features({ vaultBalanceEnd: 70, outflowRatio: 0.3, drainCallsByCluster: 4 });
+  const dangerousAgain = features({ blockStart: 111, blockEnd: 120, vaultBalanceStart: 70, vaultBalanceEnd: 45, outflowRatio: 0.35, drainCallsByCluster: 4 });
+  const result = evaluateWithConfirmation(dangerous, dangerousAgain, job, buildDemoProfile(), state);
+  assert.equal(result.decision.action, "PAUSE");
+  assert.ok(result.confirmation.includes("persisted"));
 });
