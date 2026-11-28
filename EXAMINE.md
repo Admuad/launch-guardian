@@ -1,0 +1,35 @@
+# Examine Launch Guardian
+
+## Fastest check
+
+```bash
+forge test
+cd agent
+npm install
+npm test
+npm run demo
+MODE=SHADOW npm run monitor
+```
+
+Expected results:
+
+- Forge: 9 passed, 0 failed.
+- Agent: 11 passed, 0 failed.
+- Demo: normal traffic returns `NONE`; persistent danger returns `PAUSE` and verifies `paused == true` in the simulated responder.
+- Live monitor in `SHADOW`: reads the Sepolia vault window and should return `NONE` on normal traffic. It does not send a transaction.
+
+## Read in this order
+
+1. `README.md`: product, run path, deployment, Trap Pack summary.
+2. `src/GuardedVault.sol`: pause-only agent role, owner unpause, agent revocation, demo drain path.
+3. `agent/src/engine.ts`: profile, detectors, policy gate, confirmation, responder.
+4. `agent/src/monitor.ts`: Sepolia read loop and status output.
+5. `tests/trap-pack/RESULTS.md`: official Trap Pack outcome and limitation.
+6. `DEMO.md`: under-3-minute recording script.
+7. `SUBMISSION.md`: form values and proof points.
+
+## On-chain check
+
+- Sepolia GuardedVault: `0xd2143eE5C57e82F2f5837340624da7A8FfC0BC6e`
+- Agent: `0x0188EeD03cD74D32a8a252fd40929e42157a6674`
+- Deployment record: `deployments/sepolia.json`
