@@ -1,0 +1,11 @@
+{
+  "chainId": 11155111,
+  "guardedVault": "0xd2143eE5C57e82F2f5837340624da7A8FfC0BC6e",
+  "owner": "0x13A826F70Bf18E8eb82E9b9C8b4879A43f27F572",
+  "agent": "0x0188EeD03cD74D32a8a252fd40929e42157a6674",
+  "deployTx": "0xee47ad781efb330e3c9438703db8318fb10a1133f8213f6128879b2e6b233004",
+  "agentFundTx": "0xd246ea35245e944ae4095127958ea721c7677b46a091ad4601495ff88f9ba5e1",
+  "vaultDepositTx": "0x7d4db91afa22cd7436704a45a44b6568798ea777b81ca9cbfca43fef20c683cd",
+  "vaultBalanceEth": "0.01",
+  "paused": false
+}

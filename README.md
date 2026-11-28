@@ -30,4 +30,4 @@ The demo writes `traces/demo.jsonl` and `traces/status.json` from a simulated no
 
 ## Status
 
-Local Agentware slice. Deployment, live Sepolia monitoring, and Trap Pack runs are later slices.
+Sepolia demo vault deployed: `0xd2143eE5C57e82F2f5837340624da7A8FfC0BC6e` with 0.01 ETH deposited and the agent funded for pause transactions. Deployment details are in `deployments/sepolia.json`. Live Sepolia monitoring and Trap Pack runs are later slices.
