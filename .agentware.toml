@@ -1,0 +1,14 @@
+name = "launch-guardian"
+track = "open"
+license = "MIT"
+demo_max_seconds = 180
+
+[commands]
+test = "forge test && cd agent && npm test"
+
+[paths]
+contracts = "src"
+contract_tests = "test"
+agent = "agent/src"
+agent_tests = "agent/test"
+traces = "traces"

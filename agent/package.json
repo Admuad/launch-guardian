@@ -1,0 +1,1 @@
+{"name":"launch-guardian-agent","private":true,"scripts":{"demo":"node src/demo.ts","test":"node --test test/agent.test.ts"},"type":"module","version":"0.1.0"}
