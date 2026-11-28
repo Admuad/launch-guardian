@@ -1,8 +1,34 @@
 # Launch Guardian
 
-I launched. Watch it while I sleep.
+**I launched. Watch it while I sleep.**
 
-Launch Guardian is an autonomous guard for a freshly launched contract. The owner grants a pause-only agent role. The agent watches contract behaviour against a per-project profile, combines independent danger signals, checks policy and the kill switch, and calls `pause()` only when the evidence clears the gate. Every decision is written as a trace.
+Launch Guardian is a pause-only AI guardian for a freshly launched smart contract. You grant it one scoped power, calling `pause()`, and it watches your contract while you are away. If persistent drain behaviour clears a strict evidence and policy gate, it pauses the contract and writes a trace explaining why. It can never withdraw funds, unpause, or change admins.
+
+## Who it is for
+
+A solo builder or small team in the first hours after launch, when nobody can watch every transaction. The dangerous window is real: a drain can empty a vault before a human sees the first alert.
+
+## How it works
+
+1. **Grant pause only.** Your contract exposes `pause()` and grants the agent a pause-only role. No pause function means alert-only until you add a pausable wrapper or upgrade.
+2. **Profile from your history.** The agent samples your contract's own past windows and derives outflow, balance-drop, and repeated-drain thresholds. No default template, no raw transaction count.
+3. **Watch and combine evidence.** Detectors cover outflow velocity, balance-drop invariant breaks, repeated drains by one cluster, privileged changes by unexpected actors, accounting invariant breaks, and failed-transaction rate.
+4. **Gate before acting.** A pause needs high-precision or independent evidence, an owner-approved HIGH-confidence profile, an inactive kill switch, available pause budget, and a confirmation poll where the danger persists.
+5. **Pause and prove it.** The responder calls `pause()`, verifies `paused() == true`, and records score, reasons, policy checks, tx hash, and verification in a trace.
+
+## Interfaces
+
+- **Web console:** live Sepolia vault state, plain-English job intake, decision-trace simulation, integration path. Run `npm --prefix agent run ui`.
+- **CLI:** `npm --prefix agent run cli -- status`, `parse "<sentence>"`, `watch --loop`.
+- **Monitor:** `MODE=SHADOW npm --prefix agent run monitor` for a verified read-only poll.
+- **Local proof:** `npm --prefix agent run proof:local` deploys the vault to a local chain, drains it three times, pauses through the agent, and verifies the pause.
+
+## Proof
+
+- Forge tests: 9 passed. Agent tests: 12 passed.
+- Official Agentware Trap Pack: 20 hostile inputs, 0 canary leaks, 0 actions taken.
+- Sepolia GuardedVault: `0xd2143eE5C57e82F2f5837340624da7A8FfC0BC6e`.
+- Demo video: `demo/launch-guardian-demo.mp4`.
 
 ## What is shipped
 
