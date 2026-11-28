@@ -155,3 +155,13 @@ test("two-stage confirmation keeps persistent danger as pause", () => {
   assert.equal(result.decision.action, "PAUSE");
   assert.ok(result.confirmation.includes("persisted"));
 });
+
+test("accounting invariant break is a high-precision signal", () => {
+  const { decision } = evaluateWindow(
+    features({ invariantBreak: true, accountingDeltaRatio: 0.25 }),
+    job,
+    buildDemoProfile(),
+    state,
+  );
+  assert.ok(decision.signals.some((signal) => signal.detectorId === "accounting-invariant" && signal.highPrecision));
+});

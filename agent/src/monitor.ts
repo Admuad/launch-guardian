@@ -1,8 +1,8 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import type { Address, Hex } from "viem";
-import { buildDemoProfile } from "./profile.ts";
+import { buildDemoProfile, generateProfileFromHistory } from "./profile.ts";
 import { evaluateWindow, traceToJsonLine } from "./agent.ts";
-import { readWindowFeatures } from "./chain.ts";
+import { readHistorySamples, readWindowFeatures } from "./chain.ts";
 import { ViemResponder } from "./liveResponder.ts";
 import { respond } from "./responder.ts";
 import type { Mode, PolicyState, WatchJob } from "./types.ts";
@@ -12,6 +12,7 @@ const rpcUrl = process.env.RPC_URL ?? "https://ethereum-sepolia-rpc.publicnode.c
 const mode = (process.env.MODE ?? "AUTO_PAUSE") as Mode;
 const windowBlocks = Number(process.env.WINDOW_BLOCKS ?? "50");
 const pollMs = Number(process.env.POLL_MS ?? "12000");
+const historySamples = Number(process.env.HISTORY_SAMPLES ?? "30");
 
 const job: WatchJob = {
   chainId: 11155111,
@@ -29,9 +30,17 @@ const state: PolicyState = {
   pauseBudgetPerWindow: 1,
 };
 
+const admins = { owner: job.owner, agentAddress: job.agentAddress };
+const samples = await readHistorySamples(rpcUrl, job.contractAddress as Address, windowBlocks, historySamples, admins);
+const profile =
+  samples.length >= 3
+    ? generateProfileFromHistory(samples, { approvedByOwner: true, version: `history-profile-${samples.length}` })
+    : buildDemoProfile();
+console.log(JSON.stringify({ profileVersion: profile.version, confidence: profile.confidence, historySamples: samples.length }));
+
 async function pollOnce() {
-  const features = await readWindowFeatures(rpcUrl, job.contractAddress as Address, windowBlocks);
-  return evaluateWindow(features, job, buildDemoProfile(), state);
+  const features = await readWindowFeatures(rpcUrl, job.contractAddress as Address, windowBlocks, admins);
+  return evaluateWindow(features, job, profile, state);
 }
 
 const traces: string[] = [];

@@ -74,6 +74,21 @@ export function runDetectors(features: WindowFeatures, profile: ProjectProfile):
     });
   }
 
+  if (features.invariantBreak) {
+    signals.push({
+      detectorId: "accounting-invariant",
+      stage: "EXPLOITATION",
+      severity: "CRITICAL",
+      score: features.accountingDeltaRatio ?? 1,
+      threshold: 0.001,
+      evidence: [
+        `vault accounting delta ratio ${(features.accountingDeltaRatio ?? 0).toFixed(6)} breaks balance = deposits - withdrawals - drains`,
+      ],
+      highPrecision: true,
+      latencyMs: 0,
+    });
+  }
+
   if (features.privilegedChangeByUnexpectedActor) {
     signals.push({
       detectorId: "privileged-change",
@@ -81,7 +96,7 @@ export function runDetectors(features: WindowFeatures, profile: ProjectProfile):
       severity: "CRITICAL",
       score: 1,
       threshold: 1,
-      evidence: ["privileged change by an actor outside the profile admin surface"],
+      evidence: features.privilegedEvidence?.length ? features.privilegedEvidence : ["privileged change by an actor outside the profile admin surface"],
       highPrecision: true,
       latencyMs: 0,
     });

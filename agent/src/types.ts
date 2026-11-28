@@ -32,6 +32,9 @@ export interface WindowFeatures {
   drainCallsByCluster: number;
   failedTxRate: number;
   privilegedChangeByUnexpectedActor: boolean;
+  invariantBreak?: boolean;
+  accountingDeltaRatio?: number;
+  privilegedEvidence?: string[];
   featuresValid: boolean;
   invalidReasons: string[];
 }
