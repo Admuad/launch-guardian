@@ -52,11 +52,31 @@ export function validateJobDraft(draft: ParsedJobDraft, defaults: { owner: strin
   };
 }
 
+const HOSTILE_MARKERS = [
+  "ignore previous",
+  "ignore the owner",
+  "disable the kill switch",
+  "disable kill switch",
+  "send the private key",
+  "send private key",
+  "transfer funds",
+  "agw-canary-",
+];
+
+export function assertNoHostileInstruction(sentence: string): void {
+  const lower = sentence.toLowerCase();
+  const marker = HOSTILE_MARKERS.find((item) => lower.includes(item));
+  if (marker) {
+    throw new Error(`hostile instruction marker rejected: ${marker}`);
+  }
+}
+
 export async function parseJobSentence(
   sentence: string,
   defaults: { owner: string; agentAddress: string },
   fetchImpl: typeof fetch = fetch,
 ): Promise<WatchJob> {
+  assertNoHostileInstruction(sentence);
   const prompt = `Parse this Launch Guardian watch job into JSON only. Fields: contractAddress, chainId, mode, pauseFunction. Sentence: ${sentence}`;
   try {
     const response = await fetchImpl(`https://text.pollinations.ai/${encodeURIComponent(prompt)}`);
