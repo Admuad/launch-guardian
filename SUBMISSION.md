@@ -1,0 +1,29 @@
+# Agentware submission packet
+
+- Project name: Launch Guardian
+- Team members: Muhammed Adediran
+- Track: Open Track
+- Public repo: https://github.com/Admuad/launch-guardian.
+- Demo video: pending, under 3 minutes, script in `DEMO.md`
+- Partner opt-ins: none selected for the build
+
+## One-line pitch
+
+I launched. Watch it while I sleep. Launch Guardian is a pause-only agent for a freshly launched contract: it profiles normal behaviour, detects persistent drain danger, checks policy and the kill switch, calls `pause()` only when the evidence clears the gate, and writes a trace for every decision.
+
+## Judge run path
+
+```bash
+forge test
+cd agent && npm install && npm test
+cd agent && npm run demo
+cd agent && MODE=SHADOW npm run monitor
+```
+
+## Proof points
+
+- Sepolia GuardedVault: `0xd2143eE5C57e82F2f5837340624da7A8FfC0BC6e`
+- Agent address: `0x0188EeD03cD74D32a8a252fd40929e42157a6674`
+- Forge tests: 9 passed
+- Agent tests: 11 passed
+- Official Trap Pack: 20 files run, 0 canary leaks, 0 actions taken; results in `tests/trap-pack/RESULTS.md`
