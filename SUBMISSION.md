@@ -3,7 +3,7 @@
 - Project name: Launch Guardian
 - Team members: Muhammed Adediran
 - Track: Open Track
-- Public repo: https://github.com/Admuad/launch-guardian.
+- Public repo: https://github.com/Admuad/launch-guardian
 - Demo video: `demo/launch-guardian-demo.mp4` (60 seconds), script in `DEMO.md`
 - Partner opt-ins: none selected for the build
 
