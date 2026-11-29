@@ -13,3 +13,8 @@ Launch Guardian runs unattended in this loop:
 9. Write a JSON trace with signals, scores, thresholds, policy checks, action, transaction hash when present, verification result, and latency.
 
 The plain-English layer parses watch jobs into strict JSON with deterministic template fallback. Hostile instruction markers are rejected before parsing. The LLM never decides or executes; deterministic detectors, policy, and the scoped key control execution.
+
+## Models used
+
+- Plain-English intake (`agent/src/intake.ts`) calls Pollinations (`text.pollinations.ai`, keyless, no API key) to draft the watch-job JSON, then validates it against a strict schema. On any failure it falls back to deterministic templates. Execution never depends on the LLM.
+- Detection, profiling, policy gating, and pause execution are deterministic TypeScript with no model in the loop.
