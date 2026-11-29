@@ -16,6 +16,8 @@ I launched. Watch it while I sleep. Launch Guardian is a pause-only agent for a 
 ```bash
 forge test
 npm --prefix agent install && npm --prefix agent test
+npm --prefix agent run proof:local
+npm --prefix agent run proof:fork
 npm --prefix agent run demo
 MODE=SHADOW npm --prefix agent run monitor
 ```
@@ -26,4 +28,5 @@ MODE=SHADOW npm --prefix agent run monitor
 - Agent address: `0x0188EeD03cD74D32a8a252fd40929e42157a6674`
 - Forge tests: 9 passed
 - Agent tests: 12 passed
+- Fork proof: Sepolia-state fork, chain-reader features, confirmed `PAUSE`, `paused() == true`; trace in `traces/fork-proof.json`
 - Official Trap Pack: 20 files run, 0 canary leaks, 0 actions taken; results in `tests/trap-pack/RESULTS.md`

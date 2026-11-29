@@ -1,0 +1,109 @@
+{
+  "chain": "sepolia-fork",
+  "forkRpc": "https://ethereum-sepolia-rpc.publicnode.com",
+  "forkBlock": 12236233,
+  "vault": "0xf49854c2c339d665feab20be197c97a65acf37ef",
+  "owner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "agent": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "attacker": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "deployHash": "0x82b38ac722078395882f5fdfbbfd0d2423225bc84a44bb8c14f3100d7034d940",
+  "fundHash": "0xea3fde777ea9a5301c22eca404a725096df0965f825622358385904383596618",
+  "drainHashes": [
+    "0x2f3ae806ecd7c93802885d2dfc3fc633b645e931adf2e3beb6078de454bfa8d5",
+    "0xe45ce5e7c6fde00214d5bf3aba73da16af7027ce7fcdc42bf13c59a55640b185",
+    "0x1bc14943f5f6ccc3c7a9239d1cb9acd397bd20d8a1a17f59fa841498ba7b0aed"
+  ],
+  "blockRange": [
+    12236236,
+    12236239
+  ],
+  "features": {
+    "blockStart": 12236236,
+    "blockEnd": 12236239,
+    "vaultBalanceStart": 1,
+    "vaultBalanceEnd": 0.4,
+    "outflowRatio": 0.6,
+    "drainCallsByCluster": 3,
+    "failedTxRate": 0,
+    "privilegedChangeByUnexpectedActor": false,
+    "invariantBreak": false,
+    "accountingDeltaRatio": 0,
+    "privilegedEvidence": [],
+    "featuresValid": true,
+    "invalidReasons": []
+  },
+  "firstDecision": "PAUSE",
+  "confirmationDecision": "PAUSE",
+  "pauseTxHash": "0xd9ec289ef676375f124391bf82f4cffeafb8af4af2ad3aa18691463cf9fd2474",
+  "verification": "paused() == true",
+  "paused": true,
+  "trace": {
+    "timestamp": "2026-11-29T10:32:33.462Z",
+    "jobContract": "0xf49854c2c339d665feab20be197c97a65acf37ef",
+    "blockRange": [
+      12236236,
+      12236239
+    ],
+    "profileVersion": "demo-profile-v1",
+    "decision": {
+      "action": "PAUSE",
+      "confidence": 0.95,
+      "reasons": [
+        "outflow-velocity: outflowRatio 0.6 exceeds 0.1",
+        "invariant-break: vault balance drop ratio 0.6000 exceeds profile limit 0.1",
+        "repeated-drain: 3 successful drain calls by one cluster in the window"
+      ],
+      "signals": [
+        {
+          "detectorId": "outflow-velocity",
+          "stage": "EXPLOITATION",
+          "severity": "HIGH",
+          "score": 0.6,
+          "threshold": 0.1,
+          "evidence": [
+            "outflowRatio 0.6 exceeds 0.1"
+          ],
+          "highPrecision": false,
+          "latencyMs": 0.003205000000889413
+        },
+        {
+          "detectorId": "invariant-break",
+          "stage": "EXPLOITATION",
+          "severity": "CRITICAL",
+          "score": 0.6,
+          "threshold": 0.1,
+          "evidence": [
+            "vault balance drop ratio 0.6000 exceeds profile limit 0.1"
+          ],
+          "highPrecision": true,
+          "latencyMs": 0
+        },
+        {
+          "detectorId": "repeated-drain",
+          "stage": "EXPLOITATION",
+          "severity": "CRITICAL",
+          "score": 3,
+          "threshold": 3,
+          "evidence": [
+            "3 successful drain calls by one cluster in the window"
+          ],
+          "highPrecision": true,
+          "latencyMs": 0
+        }
+      ],
+      "policyChecks": [
+        "pause candidate present",
+        "kill switch inactive",
+        "mode AUTO_PAUSE",
+        "profile HIGH confidence and owner approved",
+        "cooldown inactive",
+        "pause budget available",
+        "independent evidence present"
+      ]
+    },
+    "action": "PAUSE",
+    "txHash": null,
+    "verification": "pending responder verification",
+    "latencyMs": 0.0515880000020843
+  }
+}

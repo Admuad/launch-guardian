@@ -7,6 +7,7 @@
     "monitor": "node src/monitor.ts",
     "cli": "node src/cli.ts",
     "proof:local": "node src/localProof.ts",
+    "proof:fork": "node src/forkProof.ts",
     "ui": "node ../web/serve.mjs"
   },
   "type": "module",

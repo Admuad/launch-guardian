@@ -8,10 +8,12 @@ import type { WatchJob } from "./types.ts";
 export class ViemResponder implements PauseResponder {
   rpcUrl: string;
   privateKey: Hex;
+  chain: Chain;
 
-  constructor(rpcUrl: string, privateKey: Hex) {
+  constructor(rpcUrl: string, privateKey: Hex, chain: Chain = sepolia) {
     this.rpcUrl = rpcUrl;
     this.privateKey = privateKey;
+    this.chain = chain;
   }
 
   async sendPause(job: WatchJob): Promise<string> {
