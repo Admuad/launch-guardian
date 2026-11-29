@@ -156,7 +156,7 @@ export async function readHistorySamples(
   const latest = head > 2n ? head - 2n : head;
   const samples: HistorySample[] = [];
   const stepBlocks = Math.max(1, Math.floor(windowBlocks / 10));
-  for (let i = 1; i <= sampleCount; i += 1) {
+  for (let i = 1; samples.length < sampleCount && i <= sampleCount * 3; i += 1) {
     const end = latest - BigInt(stepBlocks * i);
     const start = end - BigInt(windowBlocks);
     if (start < 0n) break;
@@ -164,7 +164,7 @@ export async function readHistorySamples(
     try {
       features = await readWindowFeaturesRange(rpcUrl, vault, start, end, admins, { includeFailedTx: false });
     } catch {
-      break;
+      continue;
     }
     const balanceDropRatio =
       features.vaultBalanceStart === 0

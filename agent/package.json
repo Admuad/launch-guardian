@@ -6,6 +6,8 @@
     "test": "node --test test/agent.test.ts",
     "monitor": "node src/monitor.ts",
     "cli": "node src/cli.ts",
+    "setup": "node src/cli.ts setup",
+    "doctor": "node src/cli.ts doctor",
     "proof:local": "node src/localProof.ts",
     "proof:fork": "node src/forkProof.ts",
     "proof:live": "node src/liveProof.ts",

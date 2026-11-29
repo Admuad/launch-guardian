@@ -51,8 +51,33 @@ pre{background:#0f0f10;border:1px solid var(--line);border-radius:14px;padding:1
 <div class="grid">
 <div class="card"><h3>Profile first</h3><p>Thresholds come from the project’s own sampled windows, not a default template. Current live profile: history-profile-30, HIGH confidence.</p></div>
 <div class="card"><h3>Pause only</h3><p>The agent key can pause and nothing else. It cannot withdraw, unpause, or move funds. The owner keeps unpause and revocation.</p></div>
-<div class="card"><h3>Proof, not claims</h3><p>Forge 9/9, agent 12/12, official Trap Pack 20 files with 0 canary leaks, and a local drain-to-pause proof with paused() verified true.</p></div>
+<div class="card"><h3>Proof, not claims</h3><p>Forge 9/9, agent 12/12, Trap Pack 20 files with 0 canary leaks, local + fork proofs, and a live Sepolia pause tx with paused() verified true.</p></div>
 </div>
+
+<section>
+<h2>Start here</h2>
+<div class="grid">
+<div class="card"><h3>1. Install</h3><p>Clone the repo, install the agent, then run setup. Setup creates the watch-job config and local env file without overwriting existing files.</p></div>
+<div class="card"><h3>2. Check</h3><p>Doctor verifies Node, config, Sepolia RPC, vault state, profile confidence, and whether an agent key is needed for the selected mode.</p></div>
+<div class="card"><h3>3. Watch</h3><p>Start in SHADOW. Move to AUTO_PAUSE only after the owner approves the HIGH-confidence profile and grants the pause-only role.</p></div>
+</div>
+<pre>git clone https://github.com/Admuad/launch-guardian
+cd launch-guardian
+npm --prefix agent install
+npm --prefix agent run setup
+npm --prefix agent run doctor
+npm --prefix agent run ui
+MODE=SHADOW npm --prefix agent run monitor</pre>
+</section>
+
+<section>
+<h2>Live Sepolia proof</h2>
+<div class="grid">
+<div class="card"><h3>Drain window</h3><p>3 drain calls · outflow ratio 0.3 · balance 0.004 → 0.0028 ETH</p></div>
+<div class="card"><h3>Decision</h3><p>history-profile-30 · HIGH confidence · PAUSE confirmed twice</p></div>
+<div class="card"><h3>Verification</h3><p>Agent pause tx 0xa8d611…5077 · paused() == true · trace in traces/live-proof.json</p></div>
+</div>
+</section>
 
 <section>
 <h2>Plain-English job intake</h2>
@@ -73,12 +98,12 @@ pre{background:#0f0f10;border:1px solid var(--line);border-radius:14px;padding:1
 <div class="card"><h3>2. Approve the profile</h3><p>The agent samples historical windows and proposes thresholds. The owner approves before AUTO_PAUSE can act.</p></div>
 <div class="card"><h3>3. Sleep</h3><p>Shadow mode first, then auto-pause with cooldown, pause budget, kill switch, and a trace for every decision.</p></div>
 </div>
-<pre>forge test
-npm --prefix agent install && npm --prefix agent test
-npm --prefix agent run proof:local
-npm --prefix agent run cli -- status
+<pre>npm --prefix agent run setup
+npm --prefix agent run doctor
+npm --prefix agent run ui
 MODE=SHADOW npm --prefix agent run monitor
-npm --prefix agent run ui</pre>
+npm --prefix agent run proof:local
+npm --prefix agent run proof:fork</pre>
 </section>
 </div>
 <script>

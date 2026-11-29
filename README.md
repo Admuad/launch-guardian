@@ -16,10 +16,26 @@ A solo builder or small team in the first hours after launch, when nobody can wa
 4. **Gate before acting.** A pause needs high-precision or independent evidence, an owner-approved HIGH-confidence profile, an inactive kill switch, available pause budget, and a confirmation poll where the danger persists.
 5. **Pause and prove it.** The responder calls `pause()`, verifies `paused() == true`, and records score, reasons, policy checks, tx hash, and verification in a trace.
 
+## Use it in 5 minutes
+
+```bash
+git clone https://github.com/Admuad/launch-guardian
+cd launch-guardian
+npm --prefix agent install
+npm --prefix agent run setup
+npm --prefix agent run doctor
+npm --prefix agent run ui
+MODE=SHADOW npm --prefix agent run monitor
+```
+
+`setup` creates `config/watch-job.json` and `.env` without overwriting existing files. `doctor` checks Node, config, Sepolia RPC, vault state, profile confidence, and whether an agent key is required for the selected mode. Start in `SHADOW`; move to `AUTO_PAUSE` only after the owner approves the profile and grants the pause-only role.
+
+Hosted console: https://admuad.github.io/launch-guardian/
+
 ## Interfaces
 
-- **Web console:** live Sepolia vault state, plain-English job intake, decision-trace simulation, integration path. Run `npm --prefix agent run ui`.
-- **CLI:** `npm --prefix agent run cli -- status`, `parse "<sentence>"`, `watch --loop`.
+- **Web console:** hosted at https://admuad.github.io/launch-guardian/ and runnable locally with `npm --prefix agent run ui`. It shows live Sepolia vault state, install steps, live proof, plain-English job intake, and decision traces.
+- **CLI:** `npm --prefix agent run setup`, `doctor`, `cli -- status`, `parse "<sentence>"`, `watch --loop`.
 - **Monitor:** `MODE=SHADOW npm --prefix agent run monitor` for a verified read-only poll.
 - **Local proof:** `npm --prefix agent run proof:local` deploys the vault to a local chain, drains it three times, pauses through the agent, and verifies the pause.
 - **Fork proof:** `npm --prefix agent run proof:fork` forks Sepolia state, deploys the vault on the fork, drains it three times, reads the window through the Sepolia chain reader, confirms the pause decision twice, pauses through the agent, and verifies the pause.
@@ -41,9 +57,10 @@ A solo builder or small team in the first hours after launch, when nobody can wa
 - `agent/src`: deterministic TypeScript core for history-derived profiles, detectors, signal combining, two-stage confirmation, policy gating, Sepolia chain reading, live pause response, plain-English intake with template fallback, and trace records.
 - `agent/test`: unit tests for normal traffic, repeated drain pause candidate, kill switch blocking, invalid features failing closed, responder verification, intake validation, profile generation, and confirmation persistence.
 - `web/index.html`: web console with live Sepolia vault state, plain-English job intake, decision-trace simulation, and the integration path.
-- `agent/src/cli.ts`: CLI for `status`, plain-English `parse`, and `watch --loop`.
+- `agent/src/cli.ts`: CLI for `setup`, `doctor`, `status`, plain-English `parse`, and `watch --loop`.
 - `DOCS.md`: product documentation, interfaces, safety model, and proof points.
-- `demo/launch-guardian-demo.mp4`: 72-second demo video.
+- `ASSESSMENT.md`: Agentware rubric assessment with scores, evidence, and remaining risks.
+- `demo/launch-guardian-demo.mp4`: 90-second product walkthrough video.
 
 ## Prerequisites
 
