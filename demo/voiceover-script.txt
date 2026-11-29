@@ -1,0 +1,13 @@
+I launched. Watch it while I sleep.
+
+Launch Guardian is a pause-only agent for a freshly launched contract. The owner grants one narrow power: pause. Not withdraw. Not unpause. Not move funds.
+
+Setup is simple. Clone the repo, run setup, then run doctor. Doctor checks the config, the Sepolia connection, the vault state, and the history profile before anything can act.
+
+The guardian starts in shadow mode. It samples the contract's own history, builds normal thresholds, and waits for the owner to approve that profile.
+
+When danger appears, weak signals only alert. Persistent danger must clear the evidence gate, the confirmation check, the policy gate, and the kill switch.
+
+On Sepolia, three drain calls moved the vault from zero point zero zero four Ether to zero point zero zero two eight Ether. The agent confirmed pause twice, sent the pause transaction, and verified paused equals true on-chain.
+
+Every decision leaves a trace. Weak signals alert. Persistent danger pauses. That is Launch Guardian.

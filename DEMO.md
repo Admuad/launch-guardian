@@ -1,6 +1,6 @@
 # Demo script
 
-Target length: under 3 minutes.
+Target length: under 3 minutes. Current cut: 64-second voiceover motion-graphics explainer. Voiceover script: `demo/voiceover-script.txt`.
 
 1. Hook, 10 seconds: "I launched. Watch it while I sleep. Launch Guardian is a pause-only agent for a freshly launched contract."
 2. Safety boundary, 25 seconds: show `GuardedVault` owner and agent addresses. The agent can call `pause()` only. It cannot withdraw, unpause, or change admins.

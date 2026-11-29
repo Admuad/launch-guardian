@@ -4,7 +4,7 @@
 - Team members: Muhammed Adediran
 - Track: Open Track
 - Public repo: https://github.com/Admuad/launch-guardian
-- Demo video: `demo/launch-guardian-demo.mp4` (90 seconds), script in `DEMO.md`
+- Demo video: `demo/launch-guardian-demo.mp4` (64 seconds, voiceover motion graphics), script in `DEMO.md` and `demo/voiceover-script.txt`
 - Hosted console: https://admuad.github.io/launch-guardian/
 - Partner opt-ins: none selected for the build
 

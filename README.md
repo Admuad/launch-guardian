@@ -60,7 +60,7 @@ Hosted console: https://admuad.github.io/launch-guardian/
 - `agent/src/cli.ts`: CLI for `setup`, `doctor`, `status`, plain-English `parse`, and `watch --loop`.
 - `DOCS.md`: product documentation, interfaces, safety model, and proof points.
 - `ASSESSMENT.md`: Agentware rubric assessment with scores, evidence, and remaining risks.
-- `demo/launch-guardian-demo.mp4`: 90-second product walkthrough video.
+- `demo/launch-guardian-demo.mp4`: 64-second voiceover motion-graphics explainer video.
 
 ## Prerequisites
 
