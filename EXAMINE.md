@@ -19,6 +19,7 @@ Expected results:
 - Agent: 12 passed, 0 failed.
 - Demo: normal traffic returns `NONE`; persistent danger returns `PAUSE` and verifies `paused == true` in the simulated responder.
 - Fork proof: Sepolia-state fork returns confirmed `PAUSE` from chain-reader features and verifies `paused() == true`.
+- Live Sepolia proof trace: `traces/live-proof.json` records 3 drain calls, 0.3 outflow, confirmed `PAUSE`, agent pause tx `0xa8d611a23f9ba70f4997a8ad3225094ce352c647172da214d889ffe6e8555077`, and `paused() == true`.
 - Live monitor in `SHADOW`: reads the Sepolia vault window and should return `NONE` on normal traffic. It does not send a transaction.
 
 ## Read in this order

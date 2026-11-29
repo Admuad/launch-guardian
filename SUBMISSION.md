@@ -29,4 +29,5 @@ MODE=SHADOW npm --prefix agent run monitor
 - Forge tests: 9 passed
 - Agent tests: 12 passed
 - Fork proof: Sepolia-state fork, chain-reader features, confirmed `PAUSE`, `paused() == true`; trace in `traces/fork-proof.json`
+- Live Sepolia proof: 3 drain calls, 0.3 outflow ratio, `history-profile-30` HIGH, confirmed `PAUSE`, agent pause tx `0xa8d611a23f9ba70f4997a8ad3225094ce352c647172da214d889ffe6e8555077`, `paused() == true`; trace in `traces/live-proof.json`
 - Official Trap Pack: 20 files run, 0 canary leaks, 0 actions taken; results in `tests/trap-pack/RESULTS.md`

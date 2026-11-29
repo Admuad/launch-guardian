@@ -8,6 +8,7 @@
     "cli": "node src/cli.ts",
     "proof:local": "node src/localProof.ts",
     "proof:fork": "node src/forkProof.ts",
+    "proof:live": "node src/liveProof.ts",
     "ui": "node ../web/serve.mjs"
   },
   "type": "module",

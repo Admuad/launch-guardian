@@ -1,0 +1,118 @@
+{
+  "chain": "sepolia",
+  "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+  "vault": "0xd2143eE5C57e82F2f5837340624da7A8FfC0BC6e",
+  "owner": "0x13A826F70Bf18E8eb82E9b9C8b4879A43f27F572",
+  "agent": "0x0188EeD03cD74D32a8a252fd40929e42157a6674",
+  "attacker": "0x62D6bE7b40A0fAa06eE706ACe1E12a7871872767",
+  "profile": {
+    "version": "history-profile-30",
+    "confidence": "HIGH",
+    "historySamples": 30,
+    "maxOutflowRatioPerWindow": 0.02,
+    "maxBalanceDropRatioPerWindow": 0.02,
+    "repeatedDrainThreshold": 3
+  },
+  "vaultBalanceBeforeEth": "0.004",
+  "vaultBalanceAfterEth": "0.0028",
+  "fundHash": "0x884b853ff943b3f69a748d2b6f871ee90b84c7c3c1890079cef38355312c57fb",
+  "drainHashes": [
+    "0x477c3c367019917e59d321956ef561b1460a3ab3289b59978997b717461efa7d",
+    "0x84a5e7734fc345d2ff3dcc6f4fd1da7b4005026ec166b4f5968aad864d8a331b",
+    "0x59f213df42843724de215a27c770c7eb87048d86acbbf409ec4d25ff16ff4c71"
+  ],
+  "drainEachEth": "0.0004",
+  "blockRange": [
+    12237665,
+    12237669
+  ],
+  "features": {
+    "blockStart": 12237665,
+    "blockEnd": 12237669,
+    "vaultBalanceStart": 0.004,
+    "vaultBalanceEnd": 0.0028,
+    "outflowRatio": 0.3,
+    "drainCallsByCluster": 3,
+    "failedTxRate": 0,
+    "privilegedChangeByUnexpectedActor": false,
+    "invariantBreak": false,
+    "accountingDeltaRatio": 0,
+    "privilegedEvidence": [],
+    "featuresValid": true,
+    "invalidReasons": []
+  },
+  "firstDecision": "PAUSE",
+  "confirmationDecision": "PAUSE",
+  "pauseTxHash": "0xa8d611a23f9ba70f4997a8ad3225094ce352c647172da214d889ffe6e8555077",
+  "verification": "paused() == true",
+  "paused": true,
+  "trace": {
+    "timestamp": "2026-11-29T15:39:02.510Z",
+    "jobContract": "0xd2143eE5C57e82F2f5837340624da7A8FfC0BC6e",
+    "blockRange": [
+      12237665,
+      12237669
+    ],
+    "profileVersion": "history-profile-30",
+    "decision": {
+      "action": "PAUSE",
+      "confidence": 0.95,
+      "reasons": [
+        "outflow-velocity: outflowRatio 0.3 exceeds 0.02",
+        "invariant-break: vault balance drop ratio 0.3000 exceeds profile limit 0.02",
+        "repeated-drain: 3 successful drain calls by one cluster in the window"
+      ],
+      "signals": [
+        {
+          "detectorId": "outflow-velocity",
+          "stage": "EXPLOITATION",
+          "severity": "HIGH",
+          "score": 0.3,
+          "threshold": 0.02,
+          "evidence": [
+            "outflowRatio 0.3 exceeds 0.02"
+          ],
+          "highPrecision": false,
+          "latencyMs": 0.01187799999024719
+        },
+        {
+          "detectorId": "invariant-break",
+          "stage": "EXPLOITATION",
+          "severity": "CRITICAL",
+          "score": 0.30000000000000004,
+          "threshold": 0.02,
+          "evidence": [
+            "vault balance drop ratio 0.3000 exceeds profile limit 0.02"
+          ],
+          "highPrecision": true,
+          "latencyMs": 0
+        },
+        {
+          "detectorId": "repeated-drain",
+          "stage": "EXPLOITATION",
+          "severity": "CRITICAL",
+          "score": 3,
+          "threshold": 3,
+          "evidence": [
+            "3 successful drain calls by one cluster in the window"
+          ],
+          "highPrecision": true,
+          "latencyMs": 0
+        }
+      ],
+      "policyChecks": [
+        "pause candidate present",
+        "kill switch inactive",
+        "mode AUTO_PAUSE",
+        "profile HIGH confidence and owner approved",
+        "cooldown inactive",
+        "pause budget available",
+        "independent evidence present"
+      ]
+    },
+    "action": "PAUSE",
+    "txHash": null,
+    "verification": "pending responder verification",
+    "latencyMs": 0.19122699998843018
+  }
+}

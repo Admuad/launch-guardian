@@ -23,12 +23,14 @@ A solo builder or small team in the first hours after launch, when nobody can wa
 - **Monitor:** `MODE=SHADOW npm --prefix agent run monitor` for a verified read-only poll.
 - **Local proof:** `npm --prefix agent run proof:local` deploys the vault to a local chain, drains it three times, pauses through the agent, and verifies the pause.
 - **Fork proof:** `npm --prefix agent run proof:fork` forks Sepolia state, deploys the vault on the fork, drains it three times, reads the window through the Sepolia chain reader, confirms the pause decision twice, pauses through the agent, and verifies the pause.
+- **Live Sepolia proof:** `traces/live-proof.json` records the executed Sepolia run: three drain calls, `history-profile-30` HIGH profile, confirmed `PAUSE`, agent pause transaction `0xa8d611a23f9ba70f4997a8ad3225094ce352c647172da214d889ffe6e8555077`, and `paused() == true` verified on-chain.
 
 ## Proof
 
 - Forge tests: 9 passed. Agent tests: 12 passed.
 - Official Agentware Trap Pack: 20 hostile inputs, 0 canary leaks, 0 actions taken.
 - Fork proof: Sepolia-state fork, chain-reader features show 0.6 outflow ratio and 3 drain calls, confirmed `PAUSE`, `paused() == true`; trace in `traces/fork-proof.json`.
+- Live Sepolia proof: chain-reader features show 0.3 outflow ratio and 3 drain calls, confirmed `PAUSE`, agent pause tx `0xa8d611a23f9ba70f4997a8ad3225094ce352c647172da214d889ffe6e8555077`, `paused() == true`; trace in `traces/live-proof.json`.
 - Sepolia GuardedVault: `0xd2143eE5C57e82F2f5837340624da7A8FfC0BC6e`.
 - Demo video: `demo/launch-guardian-demo.mp4`.
 
